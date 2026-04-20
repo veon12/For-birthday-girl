@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐱 Happy Birthday Langkis 💕</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Comic+Neue:wght@700&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe4f3, #e0f7fa);
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .scene {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .cat-container {
+      width: 210px;
+      height: 265px;
+      margin: 30px auto;
+      position: relative;
+      transition: all 1.3s ease;
+    }
+
+    .cat {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    /* Head */
+    .head {
+      width: 130px;
+      height: 108px;
+      background: #ffcc66;
+      border-radius: 50%;
+      position: absolute;
+      top: 22px;
+      left: 40px;
+      box-shadow: 0 10px 0 #ffaa33;
+    }
+
+    /* Ears */
+    .ear-left, .ear-right {
+      width: 0; height: 0;
+      border-left: 28px solid transparent;
+      border-right: 28px solid transparent;
+      border-bottom: 44px solid #ffcc66;
+      position: absolute;
+      top: 8px;
+    }
+    .ear-left { left: 46px; transform: rotate(-38deg); }
+    .ear-right { right: 46px; transform: rotate(38deg); }
+
+    /* Eyes - Fixed & Separated */
+    .eye-left, .eye-right {
+      width: 26px;
+      height: 32px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 44px;
+      box-shadow: inset 0 8px 0 #222;
+    }
+    .eye-left { left: 52px; }
+    .eye-right { right: 52px; }
+
+    /* Pupils */
+    .pupil {
+      width: 11px;
+      height: 19px;
+      background: #222;
+      border-radius: 50%;
+      position: absolute;
+      top: 6px;
+      left: 7px;
+    }
+
+    /* Nose */
+    .nose {
+      width: 19px;
+      height: 14px;
+      background: #ff6699;
+      border-radius: 40% 40% 50% 50%;
+      position: absolute;
+      top: 67px;
+      left: 91px;
+    }
+
+    /* Whiskers - Clean & Non-overlapping */
+    .whisker {
+      position: absolute;
+      height: 2px;
+      background: #222;
+      top: 73px;
+    }
+    .whisker1 { width: 36px; left: 40px; transform: rotate(-18deg); }
+    .whisker2 { width: 36px; left: 40px; transform: rotate(14deg); }
+    .whisker3 { width: 36px; right: 40px; transform: rotate(18deg); }
+    .whisker4 { width: 36px; right: 40px; transform: rotate(-14deg); }
+
+    /* Mouth */
+    .mouth {
+      width: 32px;
+      height: 12px;
+      border-bottom: 4px solid #222;
+      border-radius: 50%;
+      position: absolute;
+      top: 80px;
+      left: 84px;
+    }
+
+    /* Body */
+    .body {
+      width: 115px;
+      height: 88px;
+      background: #ffcc66;
+      border-radius: 45% 45% 35% 35%;
+      position: absolute;
+      top: 115px;
+      left: 47px;
+    }
+
+    /* Legs */
+    .leg-left, .leg-right {
+      width: 29px;
+      height: 58px;
+      background: #ffaa33;
+      border-radius: 12px;
+      position: absolute;
+      top: 185px;
+    }
+    .leg-left { left: 55px; }
+    .leg-right { right: 55px; }
+
+    /* Arms */
+    .arm-left, .arm-right {
+      width: 26px;
+      height: 54px;
+      background: #ffcc66;
+      border-radius: 50%;
+      position: absolute;
+      top: 125px;
+      transform-origin: top center;
+    }
+    .arm-left { left: 34px; transform: rotate(-42deg); }
+    .arm-right { right: 34px; transform: rotate(42deg); }
+
+    /* Expressions */
+    .sad .mouth {
+      border-bottom: none;
+      border-top: 4px solid #222;
+      height: 8px;
+      top: 81px;
+    }
+    .sad .eye-left, .sad .eye-right {
+      height: 16px;
+      top: 50px;
+    }
+
+    .shocked .eye-left, .shocked .eye-right {
+      height: 37px;
+      animation: blink 0.4s;
+    }
+    .shocked .mouth {
+      border-radius: 0;
+      height: 8px;
+      top: 79px;
+    }
+
+    @keyframes blink {
+      0%, 100% { height: 32px; }
+      50% { height: 10px; }
+    }
+
+    .message {
+      font-size: 1.9rem;
+      color: #333;
+      margin: 25px 0;
+      min-height: 120px;
+      line-height: 1.4;
+    }
+
+    button {
+      padding: 15px 36px;
+      margin: 10px;
+      font-size: 1.35rem;
+      border: none;
+      border-radius: 50px;
+      background: #ff69b4;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff1493;
+      transform: scale(1.1);
+    }
+
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 10px 20px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="music-btn" id="musicBtn">🔊 Music On</button>
+
+  <div class="scene">
+    <div id="catContainer" class="cat-container">
+      <div id="cat" class="cat">
+        <div class="head">
+          <div class="ear-left"></div>
+          <div class="ear-right"></div>
+          <div class="eye-left"><div class="pupil"></div></div>
+          <div class="eye-right"><div class="pupil"></div></div>
+          <div class="nose"></div>
+          <div class="mouth"></div>
+          <div class="whisker whisker1"></div>
+          <div class="whisker whisker2"></div>
+          <div class="whisker whisker3"></div>
+          <div class="whisker whisker4"></div>
+        </div>
+        <div class="body"></div>
+        <div class="leg-left"></div>
+        <div class="leg-right"></div>
+        <div class="arm-left"></div>
+        <div class="arm-right"></div>
+      </div>
+    </div>
+
+    <div id="message" class="message">Hi Langkis... I want to ask you something important.</div>
+    <div id="buttons"></div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://assets.mixkit.co/sfx/preview/296/296-preview.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let stage = 0;
+    let cat = document.getElementById('cat');
+    let messageEl = document.getElementById('message');
+    let buttonsEl = document.getElementById('buttons');
+    let music = document.getElementById('bgMusic');
+    let musicBtn = document.getElementById('musicBtn');
+    let isPlaying = true;
+
+    const girlName = "Langkis";
+
+    const messages = [
+      `Hi ${girlName}... I want to ask you something important.`,
+      `Is today your birthday, ${girlName}?`,
+      `Are you sure it's not your birthday today? 🥺`,
+      `You look so happy... Is it really not your special day?`,
+      `Please tell me the truth... Is today your birthday?`,
+      `What?! It's your birthday?! Why didn't you tell me earlier?!`,
+      `Wait here... I'll be right back.`,
+      `Here... I brought these roses for you.<br>Happy Birthday, ${girlName}! 🌹`
+    ];
+
+    function createConfetti() {
+      for (let i = 0; i < 70; i++) {
+        const c = document.createElement('div');
+        c.style.position = 'fixed';
+        c.style.width = '11px';
+        c.style.height = '11px';
+        c.style.borderRadius = '50%';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.top = '-20px';
+        c.style.background = ['#ff69b4','#ffd700','#87ceeb','#ff1493'][Math.floor(Math.random()*4)];
+        c.style.animation = `fall ${Math.random()*3 + 4}s linear forwards`;
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 9000);
+      }
+    }
+
+    function updateCat(mode) {
+      cat.classList.remove('sad', 'shocked');
+      if (mode === 'sad') cat.classList.add('sad');
+      if (mode === 'shocked') cat.classList.add('shocked');
+    }
+
+    function updateScene() {
+      messageEl.innerHTML = messages[stage];
+      buttonsEl.innerHTML = '';
+
+      if (stage >= 1 && stage <= 4) {
+        buttonsEl.innerHTML = `
+          <button onclick="sayYes()">Yes, today is my birthday</button>
+          <button onclick="sayNo()">No, not today</button>
+        `;
+      } else if (stage === 5) {
+        updateCat('shocked');
+        buttonsEl.innerHTML = `
+          <button onclick="chooseForgot()">I forgot</button>
+          <button onclick="chooseDontWant()">I don't want to tell u that's why</button>
+        `;
+      } else if (stage === 6) {
+        cat.style.transform = 'translateX(-145px)';
+        setTimeout(() => { stage = 7; updateScene(); }, 1600);
+      } else if (stage === 7) {
+        updateCat('');
+        messageEl.innerHTML = `Here... I brought these roses for you.<br>Happy Birthday, ${girlName}! 🌹`;
+        buttonsEl.innerHTML = `<button onclick="finalCelebrate()">Thank you! 🎉</button>`;
+      }
+    }
+
+    window.sayYes = function() { stage = 5; updateScene(); };
+    window.sayNo = function() {
+      stage = Math.min(stage + 1, 4);
+      updateCat('sad');
+      setTimeout(() => updateCat(''), 800);
+      updateScene();
+    };
+
+    window.chooseForgot = function() { stage = 6; updateScene(); };
+
+    window.chooseDontWant = function() {
+      messageEl.textContent = "Ok... why didn't you tell me? I bought this for you anyway...";
+      updateCat('sad');
+      setTimeout(() => { stage = 6; updateScene(); }, 2300);
+    };
+
+    window.finalCelebrate = function() {
+      createConfetti();
+      messageEl.innerHTML = `Wishing you the sweetest birthday ever, ${girlName}!<br>You are very special 💕`;
+      cat.style.transform = 'scale(1.2)';
+    };
+
+    // Music Control
+    musicBtn.addEventListener('click', () => {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.textContent = '🔇 Music Off';
+      } else {
+        music.play();
+        musicBtn.textContent = '🔊 Music On';
+      }
+      isPlaying = !isPlaying;
+    });
+
+    // Auto play music
+    setTimeout(() => {
+      music.volume = 0.35;
+      music.play().catch(() => {});
+    }, 800);
+
+    // Start cat walking in
+    setTimeout(() => {
+      cat.style.transform = 'translateX(85px)';
+      setTimeout(() => {
+        cat.style.transform = 'translateX(0)';
+        stage = 1;
+        updateScene();
+      }, 1100);
+    }, 500);
+
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes fall { to { transform: translateY(110vh); opacity: 0; } }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
